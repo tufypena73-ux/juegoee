@@ -46,11 +46,11 @@ public class PlayerController : MonoBehaviour
     private void HandleInput()
     {
         // Keyboard input
-        if (Input.GetKeyDown(KeyCode.Left) || Input.GetKeyDown(KeyCode.A))
+        if (Input.GetKeyDown(KeyCode.LeftArrow) || Input.GetKeyDown(KeyCode.A))
         {
             MoveToLane(currentLane - 1);
         }
-        if (Input.GetKeyDown(KeyCode.Right) || Input.GetKeyDown(KeyCode.D))
+        if (Input.GetKeyDown(KeyCode.RightArrow) || Input.GetKeyDown(KeyCode.D))
         {
             MoveToLane(currentLane + 1);
         }
@@ -62,7 +62,7 @@ public class PlayerController : MonoBehaviour
         }
         
         // Slide input
-        if (Input.GetKeyDown(KeyCode.LeftControl) && isGrounded && !isSliding)
+        if (Input.GetKeyDown(KeyCode.LeftArrowControl) && isGrounded && !isSliding)
         {
             StartSlide();
         }
@@ -81,7 +81,7 @@ public class PlayerController : MonoBehaviour
     private void MovePlayer()
     {
         // Move forward
-        rb.velocity = new Vector3(rb.velocity.x, rb.velocity.y, moveSpeed);
+        rb.linearVelocity = new Vector3(rb.linearVelocity.x, rb.linearVelocity.y, moveSpeed);
         
         // Smoothly move to target lane
         Vector3 direction = (targetPosition - transform.position).normalized;
@@ -89,11 +89,11 @@ public class PlayerController : MonoBehaviour
         
         if (distance > 0.1f)
         {
-            rb.velocity = new Vector3(direction.x * moveSpeed * 2f, rb.velocity.y, moveSpeed);
+            rb.linearVelocity = new Vector3(direction.x * moveSpeed * 2f, rb.linearVelocity.y, moveSpeed);
         }
         else
         {
-            rb.velocity = new Vector3(0, rb.velocity.y, moveSpeed);
+            rb.linearVelocity = new Vector3(0, rb.linearVelocity.y, moveSpeed);
         }
     }
     
@@ -125,13 +125,13 @@ public class PlayerController : MonoBehaviour
     
     private void UpdateDrag()
     {
-        rb.drag = isGrounded ? groundDrag : airDrag;
+        rb.linearDamping = isGrounded ? groundDrag : airDrag;
     }
     
     private void RotatePlayer()
     {
         // Face the direction of movement
-        Vector3 moveDirection = rb.velocity.normalized;
+        Vector3 moveDirection = rb.linearVelocity.normalized;
         if (moveDirection != Vector3.zero)
         {
             Quaternion newRotation = Quaternion.LookRotation(moveDirection);
@@ -151,7 +151,7 @@ public class PlayerController : MonoBehaviour
             if (!isSliding)
             {
                 gameManager.GameOver();
-                GetComponent<Rigidbody>().velocity = Vector3.zero;
+                GetComponent<Rigidbody>().linearVelocity = Vector3.zero;
             }
             else
             {

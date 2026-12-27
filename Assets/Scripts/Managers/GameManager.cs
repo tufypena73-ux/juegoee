@@ -28,15 +28,15 @@ public class GameManager : MonoBehaviour
     private void Start()
     {
         currentScore = startingScore;
-        player = FindObjectOfType<PlayerController>();
-        uiManager = FindObjectOfType<UIManager>();
+        player = FindFirstObjectByType<PlayerController>();
+        uiManager = FindFirstObjectByType<UIManager>();
     }
     
     private void Update()
     {
         if (isGameActive && player != null)
         {
-            distanceTraveled += player.GetComponent<Rigidbody>().velocity.z * Time.deltaTime;
+            distanceTraveled += player.GetComponent<Rigidbody>().linearVelocity.z * Time.deltaTime;
             currentScore = Mathf.Max(currentScore, (int)(distanceTraveled / 10));
         }
     }

@@ -20,7 +20,7 @@ public class LevelGenerator : MonoBehaviour
     
     private void Start()
     {
-        player = FindObjectOfType<PlayerController>().transform;
+        player = FindFirstObjectByType<PlayerController>().transform;
         for (int i = 0; i < initialTiles; i++)
         {
             SpawnTile();
